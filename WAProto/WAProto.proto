@@ -353,19 +353,19 @@ message ActionSuggestionsResponse {
     repeated ClientAction actions = 2;
 }
 message AddDeviceKeysOutput {
-    required bytes devicePublicKey = 1;
-    required bytes epochAuthPublicKey = 2;
-    required bytes epochAuthPublicKeySig = 3;
-    required bytes epochStoragePublicKey = 4;
-    required bytes epochStoragePublicKeySig = 5;
-    required bytes epochStoragePrivateKey = 6;
-    required bytes orfClientState = 7;
+    optional bytes devicePublicKey = 1;
+    optional bytes epochAuthPublicKey = 2;
+    optional bytes epochAuthPublicKeySig = 3;
+    optional bytes epochStoragePublicKey = 4;
+    optional bytes epochStoragePublicKeySig = 5;
+    optional bytes epochStoragePrivateKey = 6;
+    optional bytes orfClientState = 7;
 }
 message AddDeviceSyncEpochInput {
-    required uint64 epochId = 1;
-    required int32 epochAnonId = 2;
+    optional uint64 epochId = 1;
+    optional int32 epochAnonId = 2;
     optional bytes encryptedEpochKey = 3;
-    required bytes senderAuthPubKey = 4;
+    optional bytes senderAuthPubKey = 4;
     optional uint64 nextEpochId = 5;
 }
 enum AgeStatus {
@@ -415,8 +415,8 @@ message AletheiaUserRequest {
     optional bytes cikPub = 3;
 }
 message AskMetaAIAction {
-    required string prompt = 1;
-    required string title = 2;
+    optional string prompt = 1;
+    optional string title = 2;
 }
 message AutoDownloadSettings {
     optional bool downloadImages = 1;
@@ -429,9 +429,9 @@ message AvatarUserSettings {
     optional string password = 2;
 }
 message BackwardEdge {
-    required bytes encryptedPrevEpochAnonId = 1;
-    required bytes encryptedPrevEpochRootKey = 2;
-    required bytes prevEpochRootKeyFingerprint = 3;
+    optional bytes encryptedPrevEpochAnonId = 1;
+    optional bytes encryptedPrevEpochRootKey = 2;
+    optional bytes prevEpochRootKeyFingerprint = 3;
 }
 message BizAIMetadataSync {
     oneof operation {
@@ -1315,10 +1315,10 @@ message CheckIntegrityResponse {
     optional TEEResponseStatus status = 2;
 }
 message Citation {
-    required string title = 1;
-    required string subtitle = 2;
-    required string cmsId = 3;
-    required string imageUrl = 4;
+    optional string title = 1;
+    optional string subtitle = 2;
+    optional string cmsId = 3;
+    optional string imageUrl = 4;
 }
 message ClientAction {
     oneof action {
@@ -1657,11 +1657,11 @@ message CompanionTestMessageThreadIdOutput {
     }
 }
 message CompanionTestMessageThreadIdSuccess {
-    required string threadId = 1;
+    optional string threadId = 1;
 }
 message ComputeClientSealTokenInput {
-    required bytes orfClientState = 1;
-    required uint64 backupId = 2;
+    optional bytes orfClientState = 1;
+    optional uint64 backupId = 2;
 }
 message ComputeClientSealTokenOutput {
     oneof result {
@@ -1670,7 +1670,7 @@ message ComputeClientSealTokenOutput {
     }
 }
 message ComputeClientSealTokenSuccess {
-    required bytes clientSealToken = 1;
+    optional bytes clientSealToken = 1;
 }
 message Config {
     map<uint32, Field> field = 1;
@@ -1999,7 +1999,7 @@ message ContextInfo {
     
 }
 message Conversation {
-    required string id = 1;
+    optional string id = 1;
     repeated HistorySyncMsg messages = 2;
     optional string newJid = 3;
     optional string oldJid = 4;
@@ -2103,12 +2103,12 @@ enum ConversationType {
     CONVERSATION_TYPE_OTHER = 3;
 }
 message CreateAPollAction {
-    required string title = 1;
+    optional string title = 1;
     repeated string options = 2;
 }
 message CreateATaskAction {
-    required string title = 1;
-    required string datetime = 2;
+    optional string title = 1;
+    optional string datetime = 2;
     optional Repeat repeat = 3;
     enum Repeat {
         NEVER = 0;
@@ -2117,8 +2117,8 @@ message CreateATaskAction {
     }
 }
 message CreateBackupInput {
-    required string recoveryCode = 1;
-    required uint64 userId = 2;
+    optional string recoveryCode = 1;
+    optional uint64 userId = 2;
 }
 message CreateBackupOutput {
     oneof result {
@@ -2127,17 +2127,17 @@ message CreateBackupOutput {
     }
 }
 message CreateBackupSuccess {
-    required DeviceOutput device = 1;
-    required VirtualDeviceOutput virtualDevice = 2;
-    required Epoch0Output epoch0 = 3;
-    required bytes mailboxRootKey = 4;
+    optional DeviceOutput device = 1;
+    optional VirtualDeviceOutput virtualDevice = 2;
+    optional Epoch0Output epoch0 = 3;
+    optional bytes mailboxRootKey = 4;
 }
 message DecryptMessageInput {
-    required bytes epochRootKey = 1;
-    required int32 epochAnonId = 2;
-    required string threadId = 3;
-    required int32 encryptionVersion = 4;
-    required bytes ciphertext = 5;
+    optional bytes epochRootKey = 1;
+    optional int32 epochAnonId = 2;
+    optional string threadId = 3;
+    optional int32 encryptionVersion = 4;
+    optional bytes ciphertext = 5;
 }
 message DecryptMessageOutput {
     oneof result {
@@ -2146,10 +2146,10 @@ message DecryptMessageOutput {
     }
 }
 message DecryptMessageSuccess {
-    required bytes plaintextPayload = 1;
+    optional bytes plaintextPayload = 1;
 }
 message DeriveEpochsInput {
-    required bytes epochStoragePrivateKey = 1;
+    optional bytes epochStoragePrivateKey = 1;
     repeated EpochKey epochs = 2;
     repeated EpochDerivationEdge edges = 3;
 }
@@ -2163,9 +2163,9 @@ message DeriveEpochsSuccess {
     repeated EpochKey epochs = 1;
 }
 message DeriveMessageKeyInput {
-    required bytes epochRootKey = 1;
-    required int32 epochAnonId = 2;
-    required string threadId = 3;
+    optional bytes epochRootKey = 1;
+    optional int32 epochAnonId = 2;
+    optional string threadId = 3;
 }
 message DeriveMessageKeyOutput {
     oneof result {
@@ -2174,11 +2174,11 @@ message DeriveMessageKeyOutput {
     }
 }
 message DeriveMessageKeySuccess {
-    required bytes messageKey = 1;
+    optional bytes messageKey = 1;
 }
 message DeriveVirtualDeviceIdInput {
-    required string recoveryCode = 1;
-    required uint64 userId = 2;
+    optional string recoveryCode = 1;
+    optional uint64 userId = 2;
 }
 message DeriveVirtualDeviceIdOutput {
     oneof result {
@@ -2187,7 +2187,7 @@ message DeriveVirtualDeviceIdOutput {
     }
 }
 message DeriveVirtualDeviceIdSuccess {
-    required bytes virtualDeviceId = 1;
+    optional bytes virtualDeviceId = 1;
 }
 message DeviceCapabilities {
     optional ChatLockSupportLevel chatLockSupportLevel = 1;
@@ -2310,18 +2310,18 @@ message DeviceListMetadata {
     repeated uint32 recipientKeyIndexes = 10 [packed=true];
 }
 message DeviceOutput {
-    required bytes publicKey = 1;
-    required bytes epochAuthPublicKey = 2;
-    required bytes epochAuthPublicKeySig = 3;
-    required bytes epochStoragePublicKey = 4;
-    required bytes epochStoragePublicKeySig = 5;
+    optional bytes publicKey = 1;
+    optional bytes epochAuthPublicKey = 2;
+    optional bytes epochAuthPublicKeySig = 3;
+    optional bytes epochStoragePublicKey = 4;
+    optional bytes epochStoragePublicKeySig = 5;
     repeated int32 supportedEncryptionVersions = 6;
-    required bytes encryptionVersionSignature = 7;
-    required int32 clientVersion = 8;
-    required bytes ocmfClientState = 9;
-    required bytes epochStoragePrivateKey = 10;
-    required bytes epochAuthPrivateKey = 11;
-    required bytes deviceEpochHmac = 12;
+    optional bytes encryptionVersionSignature = 7;
+    optional int32 clientVersion = 8;
+    optional bytes ocmfClientState = 9;
+    optional bytes epochStoragePrivateKey = 10;
+    optional bytes epochAuthPrivateKey = 11;
+    optional bytes deviceEpochHmac = 12;
 }
 message DeviceProps {
     optional string os = 1;
@@ -2474,17 +2474,17 @@ message EmbeddedMusic {
     optional int64 overlapDurationInMs = 14;
 }
 message EncryptMessageInput {
-    required bytes epochRootKey = 1;
-    required bytes mailboxRootKey = 2;
-    required bytes orfClientState = 3;
-    required int32 epochAnonId = 4;
-    required uint64 epochId = 5;
-    required string threadId = 6;
-    required uint64 waCanonicalUserFbid = 7;
-    required uint64 timestampMs = 8;
-    required uint64 backupId = 9;
-    required bytes plaintextPayload = 10;
-    required string stanzaId = 11;
+    optional bytes epochRootKey = 1;
+    optional bytes mailboxRootKey = 2;
+    optional bytes orfClientState = 3;
+    optional int32 epochAnonId = 4;
+    optional uint64 epochId = 5;
+    optional string threadId = 6;
+    optional uint64 waCanonicalUserFbid = 7;
+    optional uint64 timestampMs = 8;
+    optional uint64 backupId = 9;
+    optional bytes plaintextPayload = 10;
+    optional string stanzaId = 11;
 }
 message EncryptMessageOutput {
     oneof result {
@@ -2493,11 +2493,11 @@ message EncryptMessageOutput {
     }
 }
 message EncryptMessageSuccess {
-    required bytes encryptedProtobuf = 1;
-    required bytes orfThreadId = 2;
-    required string valueSecretRef = 3;
-    required uint64 offlineThreadingId = 4;
-    required uint64 timestampMs = 5;
+    optional bytes encryptedProtobuf = 1;
+    optional bytes orfThreadId = 2;
+    optional string valueSecretRef = 3;
+    optional uint64 offlineThreadingId = 4;
+    optional uint64 timestampMs = 5;
 }
 message EncryptedJoinRequestPayload {
     optional bytes encryptedAnswers = 1;
@@ -2510,37 +2510,37 @@ message EncryptedPairingRequest {
     optional bytes iv = 2;
 }
 message EncryptedSecretValuesOutput {
-    required bytes encryptedDevicePrivateKey = 1;
-    required bytes encryptedObliviousValidationTokenBlob = 2;
-    required bytes encryptedEpochStoragePrivateKey = 3;
-    required bytes encryptedOcmfClientState = 4;
-    required bytes encryptedMailboxRootKeyBlob = 6;
-    required bytes encryptedEpochAnonId = 7;
-    required bytes encryptedEpochRootKey = 8;
+    optional bytes encryptedDevicePrivateKey = 1;
+    optional bytes encryptedObliviousValidationTokenBlob = 2;
+    optional bytes encryptedEpochStoragePrivateKey = 3;
+    optional bytes encryptedOcmfClientState = 4;
+    optional bytes encryptedMailboxRootKeyBlob = 6;
+    optional bytes encryptedEpochAnonId = 7;
+    optional bytes encryptedEpochRootKey = 8;
 }
 message EphemeralSetting {
     optional sfixed32 duration = 1;
     optional sfixed64 timestamp = 2;
 }
 message Epoch0Output {
-    required int32 epochAnonId = 2;
-    required bytes epochRootKeyFingerprint = 6;
-    required bytes epochRootKey = 7;
+    optional int32 epochAnonId = 2;
+    optional bytes epochRootKeyFingerprint = 6;
+    optional bytes epochRootKey = 7;
 }
 message EpochDerivationEdge {
-    required EpochIds fromEpoch = 1;
-    required EpochIds toEpoch = 2;
+    optional EpochIds fromEpoch = 1;
+    optional EpochIds toEpoch = 2;
     optional ForwardEdgeInput forwardEdge = 3;
     optional bytes backwardEdge = 4;
 }
 message EpochIds {
-    required uint64 serverEpochId = 1;
-    required int32 epochAnonId = 2;
+    optional uint64 serverEpochId = 1;
+    optional int32 epochAnonId = 2;
 }
 message EpochKey {
-    required uint64 serverEpochId = 1;
-    required int32 epochAnonId = 2;
-    required bytes epochRootKey = 3;
+    optional uint64 serverEpochId = 1;
+    optional int32 epochAnonId = 2;
+    optional bytes epochRootKey = 3;
 }
 message EpochRoot {
     optional string epochId = 1;
@@ -2603,8 +2603,8 @@ message FingerprintData {
     optional bytes hashedPublicKey = 6;
 }
 message ForwardEdgeInput {
-    required bytes encryptedEntropy = 1;
-    required bytes authPublicKey = 2;
+    optional bytes encryptedEntropy = 1;
+    optional bytes authPublicKey = 2;
 }
 message ForwardedAIBotMessageInfo {
     optional string botName = 1;
@@ -2718,7 +2718,7 @@ message GroupMention {
     optional string groupSubject = 2;
 }
 message GroupParticipant {
-    required string userJid = 1;
+    optional string userJid = 1;
     optional Rank rank = 2;
     optional MemberLabel memberLabel = 3;
     enum Rank {
@@ -2853,7 +2853,7 @@ message HatchMetadataSync {
     optional string requestId = 3;
 }
 message HistorySync {
-    required HistorySyncType syncType = 1;
+    optional HistorySyncType syncType = 1;
     repeated Conversation conversations = 2;
     repeated WebMessageInfo statusV3Messages = 3;
     optional uint32 chunkOrder = 5;
@@ -5183,10 +5183,10 @@ message Message {
     }
     
     message VideoEndCard {
-        required string username = 1;
-        required string caption = 2;
-        required string thumbnailImageUrl = 3;
-        required string profilePictureUrl = 4;
+        optional string username = 1;
+        optional string caption = 2;
+        optional string thumbnailImageUrl = 3;
+        optional string profilePictureUrl = 4;
     }
     
     message VideoMessage {
@@ -5662,8 +5662,8 @@ message OmittedConversationMetadata {
     repeated Conversation conversations = 6;
 }
 message OpenSealedThreadIdInput {
-    required uint64 backupId = 1;
-    required bytes sealedThreadId = 2;
+    optional uint64 backupId = 1;
+    optional bytes sealedThreadId = 2;
     repeated EpochKey epochs = 3;
 }
 message OpenSealedThreadIdOutput {
@@ -5673,12 +5673,12 @@ message OpenSealedThreadIdOutput {
     }
 }
 message OpenSealedThreadIdSuccess {
-    required string threadId = 1;
-    required int32 sealEpochAnonId = 2;
+    optional string threadId = 1;
+    optional int32 sealEpochAnonId = 2;
 }
 message OrfThreadIdInput {
-    required bytes orfClientState = 1;
-    required string threadId = 2;
+    optional bytes orfClientState = 1;
+    optional string threadId = 2;
 }
 message OrfThreadIdOutput {
     oneof result {
@@ -5687,7 +5687,7 @@ message OrfThreadIdOutput {
     }
 }
 message OrfThreadIdSuccess {
-    required bytes orfThreadId = 1;
+    optional bytes orfThreadId = 1;
 }
 message PSIConversation {
     repeated TEEMessage messages = 1;
@@ -5755,7 +5755,7 @@ message PairingRequest {
     optional bytes advSecret = 3;
 }
 message ParseCompanionTestMessageInput {
-    required bytes plaintext = 1;
+    optional bytes plaintext = 1;
 }
 message ParseCompanionTestMessageOutput {
     oneof result {
@@ -5764,7 +5764,7 @@ message ParseCompanionTestMessageOutput {
     }
 }
 message ParseCompanionTestMessageSuccess {
-    required uint64 createdAtMs = 1;
+    optional uint64 createdAtMs = 1;
 }
 message PastParticipant {
     optional string userJid = 1;
@@ -6011,11 +6011,11 @@ message PremiumMessageInfo {
     optional string serverCampaignId = 1;
 }
 message PrepareAddDeviceInput {
-    required string recoveryCode = 1;
-    required uint64 userId = 2;
-    required string encryptedSecretValuesJson = 3;
-    required uint64 virtualDeviceBaseEpochId = 4;
-    required uint64 activeEpochId = 5;
+    optional string recoveryCode = 1;
+    optional uint64 userId = 2;
+    optional string encryptedSecretValuesJson = 3;
+    optional uint64 virtualDeviceBaseEpochId = 4;
+    optional uint64 activeEpochId = 5;
     repeated AddDeviceSyncEpochInput syncEpochs = 6;
 }
 message PrepareAddDeviceOutput {
@@ -6025,23 +6025,23 @@ message PrepareAddDeviceOutput {
     }
 }
 message PrepareAddDeviceSuccess {
-    required AddDeviceKeysOutput deviceKeys = 1;
-    required EpochKey currentEpoch = 2;
-    required bytes mailboxRootSalt = 3;
-    required bytes orfRotationToken = 4;
-    required bytes deviceEpochHmac = 5;
-    required bytes epochRootKeyFingerprint = 6;
+    optional AddDeviceKeysOutput deviceKeys = 1;
+    optional EpochKey currentEpoch = 2;
+    optional bytes mailboxRootSalt = 3;
+    optional bytes orfRotationToken = 4;
+    optional bytes deviceEpochHmac = 5;
+    optional bytes epochRootKeyFingerprint = 6;
     repeated int32 supportedEncryptionVersions = 7;
-    required bytes encryptionVersionSignature = 8;
-    required int32 clientVersion = 9;
+    optional bytes encryptionVersionSignature = 8;
+    optional int32 clientVersion = 9;
 }
 message PrepareAddPeerDeviceInput {
-    required bytes advSecret = 1;
-    required bytes sealedPayload = 2;
-    required uint64 backupId = 3;
-    required uint64 userId = 4;
-    required bytes companionIdentityPub = 5;
-    required uint64 activeEpochId = 6;
+    optional bytes advSecret = 1;
+    optional bytes sealedPayload = 2;
+    optional uint64 backupId = 3;
+    optional uint64 userId = 4;
+    optional bytes companionIdentityPub = 5;
+    optional uint64 activeEpochId = 6;
 }
 message PrepareAddPeerDeviceOutput {
     oneof result {
@@ -6050,9 +6050,9 @@ message PrepareAddPeerDeviceOutput {
     }
 }
 message PrepareAddPeerDeviceSuccess {
-    required PrepareAddDeviceSuccess enrolment = 1;
-    required uint64 serverDataId = 2;
-    required bytes companionDeviceBinding = 3;
+    optional PrepareAddDeviceSuccess enrolment = 1;
+    optional uint64 serverDataId = 2;
+    optional bytes companionDeviceBinding = 3;
     optional uint64 historyStartTime = 4;
     optional bytes identityBindingBlob = 5;
     optional bytes bindingSigByLabyrinthDevice = 6;
@@ -6104,14 +6104,14 @@ message QP {
         NOR = 3;
     }
     message Filter {
-        required string filterName = 1;
+        optional string filterName = 1;
         repeated QP.FilterParameters parameters = 2;
         optional QP.FilterResult filterResult = 3;
-        required QP.FilterClientNotSupportedConfig clientNotSupportedConfig = 4;
+        optional QP.FilterClientNotSupportedConfig clientNotSupportedConfig = 4;
     }
     
     message FilterClause {
-        required QP.ClauseType clauseType = 1;
+        optional QP.ClauseType clauseType = 1;
         repeated QP.FilterClause clauses = 2;
         repeated QP.Filter filters = 3;
     }
@@ -6155,23 +6155,23 @@ message ReportingTokenInfo {
     optional uint64 reportingTagTimestamp = 2;
 }
 message RotateEpochInput {
-    required bytes currentEpochRootKey = 1;
-    required int32 currentEpochAnonId = 2;
-    required uint64 currentEpochFbid = 3;
-    required bytes epochStorageAuthPrivateKey = 4;
+    optional bytes currentEpochRootKey = 1;
+    optional int32 currentEpochAnonId = 2;
+    optional uint64 currentEpochFbid = 3;
+    optional bytes epochStorageAuthPrivateKey = 4;
     repeated RotateEpochMemberInput members = 5;
 }
 message RotateEpochMemberEdge {
-    required uint64 deviceId = 1;
-    required bytes encryptedEpochKey = 2;
-    required bytes deviceEpochHmac = 3;
+    optional uint64 deviceId = 1;
+    optional bytes encryptedEpochKey = 2;
+    optional bytes deviceEpochHmac = 3;
 }
 message RotateEpochMemberInput {
-    required uint64 deviceId = 1;
-    required bytes epochStoragePublicKey = 2;
-    required bytes devicePublicKey = 3;
-    required bytes prevDeviceEpochHmac = 4;
-    required bytes epochStoragePublicKeySig = 5;
+    optional uint64 deviceId = 1;
+    optional bytes epochStoragePublicKey = 2;
+    optional bytes devicePublicKey = 3;
+    optional bytes prevDeviceEpochHmac = 4;
+    optional bytes epochStoragePublicKeySig = 5;
 }
 message RotateEpochOutput {
     oneof result {
@@ -6180,11 +6180,11 @@ message RotateEpochOutput {
     }
 }
 message RotateEpochSuccess {
-    required bytes newEpochRootKey = 1;
-    required int32 newEpochAnonId = 2;
-    required BackwardEdge backwardEdge = 4;
+    optional bytes newEpochRootKey = 1;
+    optional int32 newEpochAnonId = 2;
+    optional BackwardEdge backwardEdge = 4;
     repeated RotateEpochMemberEdge memberEdges = 5;
-    required bytes epochRootKeyFingerprint = 6;
+    optional bytes epochRootKeyFingerprint = 6;
 }
 message RoutingInfo {
     repeated int32 regionId = 1;
@@ -6200,10 +6200,10 @@ message ScheduledMessageMetadata {
     optional uint64 scheduledTime = 3;
 }
 message SealThreadIdInput {
-    required bytes epochRootKey = 1;
-    required int32 epochAnonId = 2;
-    required uint64 backupId = 3;
-    required string threadId = 4;
+    optional bytes epochRootKey = 1;
+    optional int32 epochAnonId = 2;
+    optional uint64 backupId = 3;
+    optional string threadId = 4;
 }
 message SealThreadIdOutput {
     oneof result {
@@ -6212,7 +6212,7 @@ message SealThreadIdOutput {
     }
 }
 message SealThreadIdSuccess {
-    required bytes sealedThreadId = 1;
+    optional bytes sealedThreadId = 1;
 }
 message SenderKeyDistributionMessage {
     optional uint32 id = 1;
@@ -6445,7 +6445,7 @@ message StatusMentionMessage {
     optional Message quotedStatus = 1;
 }
 message StatusPSA {
-    required uint64 campaignId = 44;
+    optional uint64 campaignId = 44;
     optional uint64 campaignExpirationTimestamp = 45;
 }
 message StatusPixKey {
@@ -6669,7 +6669,7 @@ message SyncActionValue {
     }
     
     message BroadcastListParticipant {
-        required string lidJid = 1;
+        optional string lidJid = 1;
         optional string pnJid = 2;
     }
     
@@ -6798,15 +6798,15 @@ message SyncActionValue {
     }
     
     message CustomPaymentMethod {
-        required string credentialId = 1;
-        required string country = 2;
-        required string type = 3;
+        optional string credentialId = 1;
+        optional string country = 2;
+        optional string type = 3;
         repeated SyncActionValue.CustomPaymentMethodMetadata metadata = 4;
     }
     
     message CustomPaymentMethodMetadata {
-        required string key = 1;
-        required string value = 2;
+        optional string key = 1;
+        optional string value = 2;
     }
     
     message CustomPaymentMethodsAction {
@@ -6872,7 +6872,7 @@ message SyncActionValue {
     }
     
     message InteractiveMessageAction {
-        required InteractiveMessageActionMode type = 1;
+        optional InteractiveMessageActionMode type = 1;
         optional string agmId = 2;
         enum InteractiveMessageActionMode {
             DISABLE_CTA = 1;
@@ -6985,8 +6985,8 @@ message SyncActionValue {
     }
     
     message MerchantPaymentPartnerAction {
-        required Status status = 1;
-        required string country = 2;
+        optional Status status = 1;
+        optional string country = 2;
         optional string gatewayName = 3;
         optional string credentialId = 4;
         enum Status {
@@ -7051,8 +7051,8 @@ message SyncActionValue {
     }
     
     message PaymentTosAction {
-        required PaymentNotice paymentNotice = 1;
-        required bool accepted = 2;
+        optional PaymentNotice paymentNotice = 1;
+        optional bool accepted = 2;
         enum PaymentNotice {
             BR_PAY_PRIVACY_POLICY = 0;
         }
@@ -7570,7 +7570,7 @@ message TEEMessage {
     }
 }
 message TEEMessageAddon {
-    required string targetMessageId = 1;
+    optional string targetMessageId = 1;
     optional int64 timestampMs = 2;
     optional string senderName = 3;
     oneof addon {
@@ -7879,7 +7879,7 @@ message UserPassword {
     
 }
 message UserReceipt {
-    required string userJid = 1;
+    optional string userJid = 1;
     optional int64 receiptTimestamp = 2;
     optional int64 readTimestamp = 3;
     optional int64 playedTimestamp = 4;
@@ -7904,7 +7904,7 @@ message ViolationRecord {
     optional ViolationStatus status = 2;
 }
 message ViolationSignal {
-    required ViolationStatus status = 1;
+    optional ViolationStatus status = 1;
 }
 message ViolationState {
     repeated ViolationRecord violations = 1;
@@ -7916,13 +7916,13 @@ enum ViolationStatus {
     VIOLATION_CYS = 3;
 }
 message VirtualDeviceOutput {
-    required bytes vdId = 1;
-    required bytes vdPublicKey = 2;
-    required bytes vdEpochStoragePublicKey = 3;
-    required bytes vdEpochStoragePublicKeySig = 4;
-    required bytes ocmfRotationToken = 5;
-    required bytes deviceEpochHmac = 6;
-    required EncryptedSecretValuesOutput encryptedSecretValues = 7;
+    optional bytes vdId = 1;
+    optional bytes vdPublicKey = 2;
+    optional bytes vdEpochStoragePublicKey = 3;
+    optional bytes vdEpochStoragePublicKeySig = 4;
+    optional bytes ocmfRotationToken = 5;
+    optional bytes deviceEpochHmac = 6;
+    optional EncryptedSecretValuesOutput encryptedSecretValues = 7;
 }
 message VoiceSessionRequest {
     optional bytes requestBytes = 1;
@@ -8024,7 +8024,7 @@ enum WebLinkRenderConfig {
     SYSTEM = 1;
 }
 message WebMessageInfo {
-    required MessageKey key = 1;
+    optional MessageKey key = 1;
     optional Message message = 2;
     optional uint64 messageTimestamp = 3;
     optional Status status = 4;
@@ -8396,8 +8396,8 @@ message WebNotificationsInfo {
     repeated WebMessageInfo notifyMessages = 5;
 }
 message WriteWithAIRequest {
-    required string text = 1;
-    required string tone = 2;
+    optional string text = 1;
+    optional string tone = 2;
     optional int32 numSuggestions = 3;
     optional TEEMessage quotedMessage = 4;
     optional ConversationContext conversationContext = 5;
